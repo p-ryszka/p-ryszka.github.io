@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AMFIPA | Arbuscular Mycorrhizal Fungi in Petroleum-Impacted Areas</title>
+<meta content="Research on arbuscular mycorrhizal fungi at historical petroleum extraction sites and natural oil seeps in the Polish Carpathians." name="description"/>
+<meta content="Przemysław Ryszka" name="author"/>
+<meta content="#243d32" name="theme-color"/>
+<meta content="AMFIPA | Arbuscular Mycorrhizal Fungi in Petroleum-Impacted Areas" property="og:title"/>
+<meta content="Exploring plant–fungal interactions in petroleum-impacted environments of the Polish Carpathians." property="og:description"/>
+<meta content="website" property="og:type"/>
+<style>
+:root {
+  --green: #243d32;
+  --accent: #47694d;
+  --sage: #dce6d7;
+  --earth: #795f43;
+  --bg: #f5f5ef;
+  --paper: #fff;
+  --text: #292d30;
+  --muted: #555e57;
+  --border: #d9e0d6;
+  --radius: 10px;
+  --width: 1160px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font: 17px/1.7 system-ui, -apple-system, "Segoe UI", Arial, sans-serif; color: var(--text); background: var(--bg); }
+.wrap { width: min(var(--width), calc(100% - 48px)); margin-inline: auto; }
+a { color: var(--accent); text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid #b87a26; outline-offset: 4px; }
+img { display: block; max-width: 100%; }
+h1, h2, h3 { line-height: 1.25; margin: 0 0 16px; color: var(--green); }
+h1 { font-size: clamp(2rem, 4.5vw, 3.5rem); max-width: 1000px; }
+h2 { font-size: clamp(1.55rem, 3vw, 2.15rem); }
+h3 { font-size: 1.2rem; }
+p { margin: 0 0 1em; }
+p:last-child { margin-bottom: 0; }
+.skip { position: absolute; top: -100px; left: 12px; padding: 12px; background: white; z-index: 10; }
+.skip:focus { top: 12px; }
+.site-header { background: var(--green); color: white; }
+.topbar { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding-block: 22px; border-bottom: 1px solid #ffffff30; }
+.brand { font-size: 1.8rem; font-weight: 750; letter-spacing: .09em; color: white; text-decoration: none; }
+.affiliation { font-size: .85rem; color: #e0e8de; text-align: right; }
+nav { display: flex; flex-wrap: wrap; gap: 8px 24px; padding-block: 15px; }
+nav a { color: white; font-size: .92rem; text-decoration: none; }
+nav a:hover { text-decoration: underline; }
+.hero { padding-block: 48px 52px; }
+.hero h1 { color: white; }
+.eyebrow { font-size: .78rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; color: var(--earth); margin-bottom: 12px; }
+.hero .eyebrow { color: #d4e2cf; }
+.subtitle { color: #e0e8de; font-size: clamp(1rem, 2vw, 1.25rem); max-width: 760px; }
+.gallery { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-block: 24px; }
+.gallery figure { margin: 0; min-width: 0; }
+.photo-link { display: block; border-radius: var(--radius); overflow: hidden; background: #e5e8e0; }
+.gallery img { width: 100%; aspect-ratio: 4/3; object-fit: contain; transition: opacity .2s; }
+.photo-link:hover img { opacity: .83; }
+figcaption { color: var(--muted); font-size: .86rem; margin-top: 10px; }
+section { padding-block: 36px; border-bottom: 1px solid var(--border); scroll-margin-top: 20px; }
+.intro { max-width: 850px; }
+.site-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 32px; align-items: start; }
+.map { margin: 0; background: var(--paper); border: 1px solid var(--border); padding: 16px; border-radius: var(--radius); }
+.map img { width: 100%; max-width: 311px; margin-inline: auto; height: auto; }
+.methods { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
+.panel { background: var(--paper); border: 1px solid var(--border); padding: 24px; border-radius: var(--radius); }
+.panel p { color: var(--muted); }
+.publication { border-left: 4px solid var(--accent); }
+.publication h3 { font-size: 1.3rem; }
+.meta { font-size: .9rem; color: var(--muted); }
+.button { display: inline-block; background: var(--green); color: white; text-decoration: none; border-radius: 6px; padding: 10px 18px; font-size: .93rem; font-weight: 600; margin-top: 8px; }
+.button:hover { background: var(--accent); }
+.update { background: #eaf0e5; border: 1px solid #d0ddca; border-radius: var(--radius); padding: clamp(20px, 4vw, 36px); }
+.update time { font-weight: 700; font-size: .9rem; color: var(--accent); }
+.update h3 { font-size: clamp(1.4rem, 3vw, 1.9rem); margin-top: 10px; }
+.site-footer { background: var(--green); color: #e0e8de; padding-block: 30px; margin-top: 32px; font-size: .9rem; }
+.site-footer a { color: white; }
+.footer-grid { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; }
+dialog { border: 0; padding: 16px; border-radius: var(--radius); background: #fff; max-width: 94vw; max-height: 94dvh; color: var(--text); }
+dialog::backdrop { background: #000c; }
+dialog img { max-width: 85vw; max-height: 75dvh; width: auto; height: auto; margin: auto; object-fit: contain; }
+.viewer-top { display: flex; justify-content: flex-end; margin-bottom: 10px; }
+.viewer-top button { font: inherit; background: var(--green); color: white; border: 0; padding: 6px 15px; border-radius: 5px; cursor: pointer; }
+@media (max-width: 760px) {
+  .wrap { width: calc(100% - 32px); }
+  .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .site-grid, .methods { grid-template-columns: 1fr; }
+  .hero { padding-block: 32px; }
+  .topbar { align-items: flex-start; }
+  section { padding-block: 28px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap">
+<div class="topbar">
+<a class="brand" href="#top">AMFIPA</a>
+<div class="affiliation">Institute of Environmental Sciences<br/>Jagiellonian University</div>
+</div>
+<nav aria-label="Main navigation"><a href="../index.html">Personal homepage</a> <a href="../index.html#back-to-the-roots">BACK TO THE ROOTS</a>
+<a href="#about">About</a>
+<a href="#sites">Study sites</a>
+<a href="#research">Research</a>
+<a href="#publications">Publications</a>
+<a href="#updates">Research updates</a>
+</nav>
+<div class="hero">
+<p class="eyebrow">Environmental microbiology · Mycorrhizal ecology</p>
+<h1>Arbuscular Mycorrhizal Fungi in Petroleum-Impacted Areas</h1>
+<p class="subtitle">Exploring plant–fungal interactions in petroleum-impacted environments of the Polish Carpathians.</p>
+</div>
+</div>
+</header>
+<main class="wrap" id="main">
+<!-- Replace generic image descriptions with verified subject-specific descriptions. -->
+<div aria-label="Project photographic documentation" class="gallery">
+<figure><a class="photo-link" href="pic_01.jpg"><img alt="AMFIPA project photograph 1" src="pic_01.jpg"/></a></figure>
+<figure><a class="photo-link" href="pic_04.jpg"><img alt="AMFIPA project photograph 4" src="pic_04.jpg"/></a></figure>
+<figure><a class="photo-link" href="pic_02.jpg"><img alt="AMFIPA project photograph 2" src="pic_02.jpg"/></a></figure>
+<figure><a class="photo-link" href="pic_05.jpg"><img alt="AMFIPA project photograph 5" src="pic_05.jpg"/></a></figure>
+</div>
+<section id="about">
+<p class="eyebrow">Research background</p>
+<h2>About AMFIPA</h2>
+<div class="intro">
+<p>Petroleum extraction in the Polish Carpathians has a long history, dating back to the mid-19th century. Although extraction has declined in many historical mining areas, some sites remain heavily contaminated with petroleum hydrocarbons.</p>
+<p>Plants and their associated microorganisms inhabiting these environments are of particular scientific interest because of their ability to persist under long-term environmental stress and their potential applications in the bioremediation of contaminated soils.</p>
+<p>Our research focuses on arbuscular mycorrhizal fungi (AMF), their diversity and their associations with plants inhabiting petroleum-impacted environments.</p>
+</div>
+</section>
+<section id="sites">
+<p class="eyebrow">Geographical context</p>
+<h2>Study sites</h2>
+<div class="site-grid">
+<figure class="map">
+<a class="photo-link" href="pic_06.jpg"><img alt="Map of petroleum extraction areas in 1937 within the present-day borders of Poland" loading="lazy" src="pic_06.jpg"/></a>
+<figcaption>Petroleum extraction areas in 1937, shown within the present-day borders of Poland.</figcaption>
+<!-- Add the original map source and attribution here. -->
+</figure>
+<div>
+<p>Research was conducted at former petroleum extraction sites and natural oil seeps in the Polish Carpathians, particularly in the Beskid Niski and Bieszczady Mountains.</p>
+<p>These environments provide an opportunity to investigate plant–microbial associations under long-term exposure to petroleum hydrocarbons and to explore the potential ecological significance of indigenous AMF communities.</p>
+</div>
+</div>
+</section>
+<section id="research">
+<p class="eyebrow">Scientific context</p>
+<h2>Arbuscular mycorrhizal fungi</h2>
+<div class="intro">
+<p>Arbuscular mycorrhizal fungi (AMF, Glomeromycota) are obligate symbionts associated with the roots of a wide range of terrestrial plants. Through an extensive extraradical hyphal network, they facilitate plant access to soil nutrients and may improve water acquisition. In return, they receive plant-derived carbon compounds, including sugars and lipids.</p>
+<p>Arbuscular mycorrhiza represents an ancient form of plant–fungal symbiosis that played an important role in the evolution of terrestrial plants. In contaminated environments, AMF may contribute to plant establishment, stress tolerance and ecosystem recovery.</p>
+</div>
+<h2 style="margin-top: 30px">Research methods</h2>
+<div class="methods">
+<article class="panel"><h3>Root microscopy</h3><p>Microscopic investigation of plant roots to assess arbuscular mycorrhizal colonisation.</p></article>
+<article class="panel"><h3>Molecular ecology</h3><p>Analysis of AMF diversity based on the small-subunit ribosomal RNA gene (18S rDNA).</p></article>
+</div>
+<div aria-label="Additional project photographic documentation" class="gallery">
+<figure><a class="photo-link" href="pic_09.jpg"><img alt="AMFIPA project photograph 9" loading="lazy" src="pic_09.jpg"/></a></figure>
+<figure><a class="photo-link" href="pic_10.jpg"><img alt="AMFIPA project photograph 10" loading="lazy" src="pic_10.jpg"/></a></figure>
+<figure><a class="photo-link" href="pic_07.jpg"><img alt="AMFIPA project photograph 7" loading="lazy" src="pic_07.jpg"/></a></figure>
+<figure><a class="photo-link" href="pic_03.jpg"><img alt="AMFIPA project photograph 3" loading="lazy" src="pic_03.jpg"/></a></figure>
+</div>
+</section>
+<section id="publications">
+<p class="eyebrow">Research output</p>
+<h2>Publications</h2>
+<article class="panel publication">
+<p class="eyebrow">2019 · Research article</p>
+<h3>Arbuscular mycorrhizal fungi from petroleum-impacted sites in the Polish Carpathians</h3>
+<p>Ryszka, P., Zarzyka-Ryszka, M., Anielska, T., Choczyński, M., &amp; Turnau, K. (2019).</p>
+<p><em>International Biodeterioration &amp; Biodegradation</em>, 138, 50–56.</p>
+<p class="meta">DOI: <a href="https://doi.org/10.1016/j.ibiod.2019.01.001">10.1016/j.ibiod.2019.01.001</a></p>
+<a class="button" href="https://doi.org/10.1016/j.ibiod.2019.01.001">Read the article ↗</a>
+</article>
+</section>
+<section id="updates">
+<p class="eyebrow">Continuing the research</p>
+<h2>Research updates</h2>
+<!-- Copy this article to add future updates, newest first. -->
+<article class="update">
+<time datetime="2026">2026</time>
+<p class="eyebrow">BACK TO THE ROOTS · Personal campaign</p>
+<h3>Revisiting AMF in petroleum-impacted soils</h3>
+<p>Research on arbuscular mycorrhizal fungi in petroleum-impacted environments is being revisited as part of my <a href="../index.html#back-to-the-roots"><strong>BACK TO THE ROOTS</strong></a> campaign – a return to the subject that marked the beginning of my scientific career.</p>
+<p>Our MSc student, Ismail, has established AMF trap cultures using rhizosphere soil collected from a former petroleum extraction site and mixed with quartz sand.</p>
+<p>Seeds of the plant species used in his experiments were sown in the trap cultures, linking the AMF cultivation approach directly to his experimental work on plant–microbial interactions under petroleum pollution. This plant species has not previously been used as an AMF host in our laboratory.</p>
+<p>After 6–8 weeks of cultivation, roots will be collected, stained and examined microscopically to assess arbuscular mycorrhizal colonisation.</p>
+<p><em>We look forward to seeing the results!</em></p>
+</article>
+</section>
+<section id="acknowledgements">
+<h2>Acknowledgements</h2>
+<p>The original research was supported by the <a href="https://www.ncn.gov.pl/">National Science Centre, Poland</a> (grant no. N N304 072240).</p>
+</section>
+</main>
+<footer class="site-footer">
+<div class="wrap footer-grid">
+<div>© Przemysław Ryszka, 2011–2026<br/><a href="https://www.eko.uj.edu.pl/">Institute of Environmental Sciences</a><br/>Jagiellonian University, Kraków, Poland</div>
+<a href="#top">Back to top ↑</a>
+</div>
+</footer>
+<dialog aria-label="Full-size photograph" id="photo-viewer">
+<div class="viewer-top"><form method="dialog"><button autofocus="">Close ×</button></form></div>
+<img alt="" id="viewer-image"/>
+</dialog>
+<script>
+// Image links remain functional when JavaScript is unavailable.
+const viewer = document.getElementById('photo-viewer');
+const viewerImage = document.getElementById('viewer-image');
+if (typeof viewer.showModal === 'function') {
+  document.querySelectorAll('.photo-link').forEach(link => {
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      viewerImage.src = link.href;
+      viewerImage.alt = link.querySelector('img').alt;
+      viewer.showModal();
+    });
+  });
+  viewer.addEventListener('click', event => {
+    if (event.target === viewer) viewer.close();
+  });
+  viewer.addEventListener('close', () => viewerImage.removeAttribute('src'));
+}
+</script>
+</body>
+</html>
