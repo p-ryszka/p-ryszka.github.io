@@ -1,375 +1,161 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Przemysław Ryszka, PhD – Personal Page</title>
-    <style>
-        /* Colour palette inspired by environmental sciences */
-        :root {
-            --primary-color: #005B2A;
-            --secondary-color: #E8F5E9;
-            --accent-color: #2E7D32;
-            --text-color: #333;
-            --light-text-color: #666;
-        }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Przemysław Ryszka, PhD | Environmental microbiology and fungal ecology</title>
+<meta name="description" content="Academic homepage of Przemysław Ryszka, PhD, Jagiellonian University. Environmental microbiology, arbuscular mycorrhiza, bioremediation, teaching and the BACK TO THE ROOTS research campaign.">
+<meta name="author" content="Przemysław Ryszka">
+<meta name="theme-color" content="#243d32">
+<meta property="og:title" content="Przemysław Ryszka, PhD | Academic homepage">
+<meta property="og:description" content="Environmental microbiology, fungal ecology and plant–microbe interactions.">
+<meta property="og:type" content="website">
+<style>
+:root {
+  --green: #243d32;
+  --accent: #47694d;
+  --sage: #dce6d7;
+  --earth: #795f43;
+  --bg: #f5f5ef;
+  --paper: #fff;
+  --text: #292d30;
+  --muted: #555e57;
+  --border: #d9e0d6;
+  --radius: 10px;
+  --width: 1160px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font: 17px/1.7 system-ui, -apple-system, "Segoe UI", Arial, sans-serif; color: var(--text); background: var(--bg); }
+.wrap { width: min(var(--width), calc(100% - 48px)); margin-inline: auto; }
+a { color: var(--accent); text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid #b87a26; outline-offset: 4px; }
+img { display: block; max-width: 100%; }
+h1, h2, h3 { line-height: 1.25; margin: 0 0 16px; color: var(--green); }
+h1 { font-size: clamp(2rem, 4.5vw, 3.5rem); max-width: 1000px; }
+h2 { font-size: clamp(1.55rem, 3vw, 2.15rem); }
+h3 { font-size: 1.2rem; }
+p { margin: 0 0 1em; }
+p:last-child { margin-bottom: 0; }
+.skip { position: absolute; top: -100px; left: 12px; padding: 12px; background: white; z-index: 10; }
+.skip:focus { top: 12px; }
+.site-header { background: var(--green); color: white; }
+.topbar { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding-block: 22px; border-bottom: 1px solid #ffffff30; }
+.brand { font-size: 1.8rem; font-weight: 750; letter-spacing: .09em; color: white; text-decoration: none; }
+.affiliation { font-size: .85rem; color: #e0e8de; text-align: right; }
+nav { display: flex; flex-wrap: wrap; gap: 8px 24px; padding-block: 15px; }
+nav a { color: white; font-size: .92rem; text-decoration: none; }
+nav a:hover { text-decoration: underline; }
+.hero { padding-block: 48px 52px; }
+.hero h1 { color: white; }
+.eyebrow { font-size: .78rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; color: var(--earth); margin-bottom: 12px; }
+.hero .eyebrow { color: #d4e2cf; }
+.subtitle { color: #e0e8de; font-size: clamp(1rem, 2vw, 1.25rem); max-width: 760px; }
+.gallery { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-block: 24px; }
+.gallery figure { margin: 0; min-width: 0; }
+.photo-link { display: block; border-radius: var(--radius); overflow: hidden; background: #e5e8e0; }
+.gallery img { width: 100%; aspect-ratio: 4/3; object-fit: contain; transition: opacity .2s; }
+.photo-link:hover img { opacity: .83; }
+figcaption { color: var(--muted); font-size: .86rem; margin-top: 10px; }
+section { padding-block: 36px; border-bottom: 1px solid var(--border); scroll-margin-top: 20px; }
+.intro { max-width: 850px; }
+.site-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 32px; align-items: start; }
+.map { margin: 0; background: var(--paper); border: 1px solid var(--border); padding: 16px; border-radius: var(--radius); }
+.map img { width: 100%; max-width: 311px; margin-inline: auto; height: auto; }
+.methods { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
+.panel { background: var(--paper); border: 1px solid var(--border); padding: 24px; border-radius: var(--radius); }
+.panel p { color: var(--muted); }
+.publication { border-left: 4px solid var(--accent); }
+.publication h3 { font-size: 1.3rem; }
+.meta { font-size: .9rem; color: var(--muted); }
+.button { display: inline-block; background: var(--green); color: white; text-decoration: none; border-radius: 6px; padding: 10px 18px; font-size: .93rem; font-weight: 600; margin-top: 8px; }
+.button:hover { background: var(--accent); }
+.update { background: #eaf0e5; border: 1px solid #d0ddca; border-radius: var(--radius); padding: clamp(20px, 4vw, 36px); }
+.update time { font-weight: 700; font-size: .9rem; color: var(--accent); }
+.update h3 { font-size: clamp(1.4rem, 3vw, 1.9rem); margin-top: 10px; }
+.site-footer { background: var(--green); color: #e0e8de; padding-block: 30px; margin-top: 32px; font-size: .9rem; }
+.site-footer a { color: white; }
+.footer-grid { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; }
+dialog { border: 0; padding: 16px; border-radius: var(--radius); background: #fff; max-width: 94vw; max-height: 94dvh; color: var(--text); }
+dialog::backdrop { background: #000c; }
+dialog img { max-width: 85vw; max-height: 75dvh; width: auto; height: auto; margin: auto; object-fit: contain; }
+.viewer-top { display: flex; justify-content: flex-end; margin-bottom: 10px; }
+.viewer-top button { font: inherit; background: var(--green); color: white; border: 0; padding: 6px 15px; border-radius: 5px; cursor: pointer; }
+@media (max-width: 760px) {
+  .wrap { width: calc(100% - 32px); }
+  .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .site-grid, .methods { grid-template-columns: 1fr; }
+  .hero { padding-block: 32px; }
+  .topbar { align-items: flex-start; }
+  section { padding-block: 28px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+}
 
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            line-height: 1.6;
-            color: var(--text-color);
-            background: #ffffff;
-        }
-
-        /* Skip link for accessibility */
-        .skip-link {
-            position: absolute;
-            left: -999px;
-            top: auto;
-            width: 1px;
-            height: 1px;
-            overflow: hidden;
-        }
-        .skip-link:focus {
-            left: 10px;
-            top: 10px;
-            width: auto;
-            height: auto;
-            background: var(--primary-color);
-            color: #fff;
-            padding: 8px 16px;
-            z-index: 100;
-        }
-
-        /* Header and navigation */
-        header {
-            background: var(--primary-color);
-            color: #ffffff;
-            padding: 15px 20px;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-        }
-        header h1 {
-            margin: 0;
-            font-size: 24px;
-        }
-        nav {
-            margin-top: 10px;
-        }
-        nav ul {
-            list-style: none;
-            margin: 0;
-            padding: 0;
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: flex-end;
-        }
-        nav li {
-            margin-left: 20px;
-        }
-        nav a {
-            color: #ffffff;
-            text-decoration: none;
-            font-weight: bold;
-            padding: 5px;
-            transition: color 0.3s;
-        }
-        nav a:hover,
-        nav a:focus {
-            color: var(--accent-color);
-        }
-
-        /* Hero section */
-        .hero {
-            background: linear-gradient(120deg, var(--secondary-color), #ffffff);
-            padding: 120px 20px 80px;
-            text-align: center;
-        }
-        .hero h2 {
-            font-size: 32px;
-            margin-bottom: 10px;
-            color: var(--primary-color);
-        }
-        .hero p {
-            font-size: 18px;
-            color: var(--light-text-color);
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-        /* Sections */
-        main {
-            margin-top: 0;
-        }
-        section {
-            padding: 60px 20px;
-        }
-        section h2 {
-            color: var(--primary-color);
-            margin-top: 0;
-            font-size: 28px;
-            text-align: center;
-        }
-        .list {
-            max-width: 800px;
-            margin: 0 auto;
-        }
-        .list ul {
-            list-style: disc;
-            padding-left: 40px;
-        }
-        .list li {
-            margin-bottom: 8px;
-        }
-
-        /* Publications */
-        .publications ul {
-            max-width: 900px;
-            margin: 0 auto;
-            padding-left: 20px;
-        }
-        .publications li {
-            margin-bottom: 12px;
-        }
-        .publications p {
-            margin: 0;
-        }
-
-        /* Academic metrics */
-        .metrics {
-            max-width: 800px;
-            margin: 0 auto;
-            text-align: center;
-        }
-        .metrics img {
-            vertical-align: middle;
-            margin-right: 8px;
-        }
-        .metrics a {
-            color: var(--primary-color);
-            text-decoration: none;
-        }
-        .metrics a:hover {
-            text-decoration: underline;
-        }
-
-        /* Update section */
-        .update {
-            background: var(--secondary-color);
-            text-align: center;
-            padding: 40px 20px;
-            border-radius: 8px;
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-        /* Gallery section */
-        .gallery-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 20px;
-            max-width: 1000px;
-            margin: 0 auto;
-        }
-        .gallery-grid img {
-            width: 100%;
-            height: auto;
-            border-radius: 6px;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
-        }
-
-        /* Footer */
-        footer {
-            text-align: center;
-            padding: 20px;
-            background: var(--primary-color);
-            color: #ffffff;
-        }
-
-        /* Responsive layout */
-        @media (max-width: 768px) {
-            nav ul {
-                flex-direction: column;
-                align-items: center;
-            }
-            nav li {
-                margin-left: 0;
-                margin-bottom: 10px;
-            }
-            .hero {
-                padding: 100px 20px 60px;
-            }
-        }
-    </style>
+.brand { letter-spacing: .01em; font-size: clamp(1.1rem, 3vw, 1.6rem); }
+.profile-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+.profile-grid ul { margin:0; padding-left:1.25rem; }
+.profile-grid li { margin:.4rem 0; }
+.campaign { background:#eaf0e5; border:1px solid #d0ddca; padding:clamp(20px,4vw,36px); border-radius:var(--radius); }
+.campaign h2 { font-size:clamp(1.8rem,4vw,2.7rem); letter-spacing:.045em; }
+.campaign .tagline { color:var(--accent); font-size:1.12rem; font-style:italic; }
+.project { margin-top:24px; border-left:4px solid var(--accent); }
+.pub-group { background:var(--paper); border:1px solid var(--border); border-radius:8px; margin:12px 0; }
+.pub-group summary { cursor:pointer; color:var(--green); font-weight:700; padding:14px 20px; }
+.pub-group ul { margin:0; padding:0 24px 12px 40px; }
+.pub-group li { margin:0 0 12px; overflow-wrap:anywhere; }
+.pub-group li p { font-size:.95rem; }
+.profile-links { display:flex; flex-wrap:wrap; gap:12px; }
+.profile-links a { display:inline-block; padding:12px 16px; background:white; border:1px solid var(--border); border-radius:6px; overflow-wrap:anywhere; }
+@media(max-width:760px) { .profile-grid {grid-template-columns:1fr;} .topbar {flex-direction:column; gap:8px;} .affiliation {text-align:left;} }
+/* Personal campaign: a distinct editorial treatment */
+.campaign { background:linear-gradient(135deg,#eaf0e5,#f5f5ef); border-left:5px solid var(--accent); }
+.campaign-story { max-width:850px; }
+.campaign-story p { line-height:1.8; }
+.activities-heading { margin-top:32px; }
+.campaign .project { margin-top:12px; }
+</style>
 </head>
-<body>
-    <a href="#main" class="skip-link">Skip to content</a>
-    <header>
-        <h1>Przemysław Ryszka, PhD</h1>
-        <nav role="navigation" aria-label="Primary navigation">
-            <ul>
-                <li><a href="#research">Research</a></li>
-                <li><a href="#courses">Courses</a></li>
-                <li><a href="#publications">Publications</a></li>
-                <li><a href="#metrics">Metrics</a></li>
-                <li><a href="#gallery">Gallery</a></li>
-                <li><a href="#update">Update</a></li>
-            </ul>
-        </nav>
-    </header>
-
-    <div class="hero">
-        <h2>Institute of Environmental Sciences</h2>
-        <p>Faculty of Biology, Jagiellonian University</p>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<div class="topbar"><a class="brand" href="#top">Personal academic homepage</a><div class="affiliation">Institute of Environmental Sciences<br>Faculty of Biology · Jagiellonian University</div></div>
+<nav aria-label="Main navigation"><a href="#research">Research</a><a href="#back-to-the-roots">BACK TO THE ROOTS</a><a href="amfipa/index.html">AMFIPA</a><a href="#courses">Teaching</a><a href="#publications">Publications</a><a href="#metrics">Academic profiles</a><a href="#contact">Contact</a></nav>
+<div class="hero"><p class="eyebrow">Environmental microbiology · Fungal ecology</p><h1>Przemysław Ryszka, PhD</h1><p class="subtitle">Plant–microbe interactions, arbuscular mycorrhiza and microbial ecology of degraded environments.</p></div>
+</div></header>
+<main id="main" class="wrap">
+<section id="research"><p class="eyebrow">Scientific profile</p><h2>Research interests</h2><div class="intro"><p>My research focuses on environmental microbiology, fungal ecology and plant–microbe interactions, with particular emphasis on arbuscular mycorrhizal fungi and the functioning of microbial communities in degraded environments.</p><p>I am interested in the ecological roles of microorganisms, their interactions with plants and their potential applications in bioremediation and ecosystem restoration.</p></div>
+<div class="profile-grid" style="margin-top:24px"><div class="panel"><h3>Microbial ecology</h3><ul><li>Environmental microbiology</li><li>Fungal ecology and arbuscular mycorrhiza</li><li>Plant–microbe interactions</li></ul></div><div class="panel"><h3>Degraded environments</h3><ul><li>Bioremediation of soils and waters</li><li>Microbial communities in contaminated environments</li><li>Plant–microbe associations in ecosystem restoration</li></ul></div></div></section>
+<section id="back-to-the-roots">
+  <div class="campaign">
+    <p class="eyebrow">Personal campaign · Since 2026</p>
+    <h2>BACK TO THE ROOTS</h2>
+    <p class="tagline">Returning to my scientific roots. Exploring new possibilities.</p>
+    <div class="campaign-story">
+      <p>My scientific journey began with research on arbuscular mycorrhizal fungi (AMF). Over the years, my research interests have expanded into different areas of environmental microbiology, fungal ecology, plant–microbe interactions and bioremediation.</p>
+      <p><strong>BACK TO THE ROOTS</strong> is a personal campaign inspired by the desire to reconnect with my scientific origins, revisit earlier research questions from a fresh perspective and rediscover the curiosity that motivated my first steps in science.</p>
+      <p>It is not a formal research programme, but rather a personal and scientific journey driven by curiosity, experience and enthusiasm. I hope that returning to familiar research topics, now enriched by years of experience and new methodological possibilities, will generate new ideas, collaborations and meaningful scientific outcomes.</p>
     </div>
-
-    <main id="main" role="main">
-        <!-- Research section -->
-        <section id="research">
-            <h2>Research Topics</h2>
-            <div class="list">
-                <ul>
-                    <li>Microbiology</li>
-                    <li>Bioremediation</li>
-                    <li>Arbuscular mycorrhizal fungi</li>
-                    <li>Plant–microbe interactions</li>
-                </ul>
-            </div>
-        </section>
-
-        <!-- Courses section -->
-        <section id="courses">
-            <h2>Courses Taught</h2>
-            <div class="list">
-                <h3>Lectures</h3>
-                <ul>
-                    <li><a href="#" target="_blank" rel="noopener">Ecology of Fungi</a></li>
-                    <li><a href="#" target="_blank" rel="noopener">Bioremediation of Soils and Waters</a></li>
-                    <li><a href="#" target="_blank" rel="noopener">Industrial Ecology</a></li>
-                </ul>
-                <h3>Lab classes, seminars and practicals</h3>
-                <ul>
-                    <li><a href="#" target="_blank" rel="noopener">Microbiology</a></li>
-                    <li><a href="#" target="_blank" rel="noopener">Biology of Monuments</a></li>
-                </ul>
-            </div>
-        </section>
-
-        <!-- Publications section -->
-        <section id="publications" class="publications">
-            <h2>Publications</h2>
-            <!--
-                Publications are grouped by year ranges using the <details> and <summary> elements.
-                This approach reduces visual clutter on long lists while remaining accessible and robust.
-                Each publication entry preserves italic formatting for species names and bold journal titles.
-            -->
-            <details open>
-                <summary>2025–2024</summary>
-                <ul>
-                    <li><p>Sikorski&nbsp;K., Ryszka&nbsp;P., Dąbrowski&nbsp;P., Kalaji&nbsp;H.M., Turnau&nbsp;K.&nbsp;2025. Screening fungal partners for enhancing the vitality of a xenic algal culture <em>via</em> photosynthetic efficiency. <strong>Physiologia&nbsp;Plantarum</strong> 177(2):e70177 – <a href="https://doi.org/10.1111/ppl.70177" target="_blank" rel="noopener noreferrer">go to the article</a></p></li>
-                    <li><p>Klimek&nbsp;B., Ryszka&nbsp;P., Zieliński&nbsp;P., Carlea&nbsp;F., Wojczulanis‑Jakubas&nbsp;K., Włoch‑Salamon&nbsp;D.&nbsp;2024. Temperature‑dependent catabolic traits of cold‑adapted soil yeasts <em>Goffeauzyma gilvescens</em> and <em>Naganishia albidosimilis</em> from Hornsund, Svalbard. <strong>Polish Polar Research</strong> 45(4):285‑304 – <a href="https://doi.org/10.24425/ppr.2024.150880" target="_blank" rel="noopener noreferrer">go to the article</a></p></li>
-                    <li><p>Brzeszcz&nbsp;J., Steliga&nbsp;T., Ryszka&nbsp;P., Kaszycki&nbsp;P., Kapusta&nbsp;P.&nbsp;2024. Bacteria degrading both n‑alkanes and aromatic hydrocarbons are prevalent in soils. <strong>Environmental Science and Pollution Research</strong> 31:5668‑5683 – <a href="https://doi.org/10.1007/s11356-023-31405-8" target="_blank" rel="noopener noreferrer">go to the article</a></p></li>
-                </ul>
-            </details>
-            <details>
-                <summary>2020–2019</summary>
-                <ul>
-                    <li><p>Pukalski&nbsp;J., Marcol&nbsp;N., Wolan&nbsp;N., Płonka&nbsp;P.M., Ryszka&nbsp;P., Kowalski&nbsp;T., Latowski&nbsp;D.&nbsp;2020. Detection of a pheomelanin‑like pigment by EPR spectroscopy in the mycelium of <em>Plenodomus biglobosus</em>. <strong>Acta Biochimica Polonica</strong> 67(3):295‑301 – <a href="https://dx.doi.org/10.18388/abp.2020_5405" target="_blank" rel="noopener noreferrer">go to the article</a></p></li>
-                    <li><p>Zarzyka‑Ryszka&nbsp;M., Ryszka&nbsp;P.&nbsp;2020. A new location of <em>Botrychium lunaria</em> (Ophioglossaceae) in Kraków in the context of historical data. <strong>Fragmenta Floristica et Geobotanica Polonica</strong> XXVII(2):647–654 – <a href="https://doi.org/10.35535/ffgp-2020-0039" target="_blank" rel="noopener noreferrer">go to the article</a></p></li>
-                    <li><p>Ryszka&nbsp;P., Lichtscheidl&nbsp;I., Tylko&nbsp;G., Turnau&nbsp;K.&nbsp;2019. Symbiotic microbes of <em>Saxifraga stellaris</em> ssp.&nbsp;<em>alpigena</em> from the copper creek of Schwarzwand (Austrian Alps) enhance plant tolerance to copper. <strong>Chemosphere</strong> 228:183‑194 – <a href="https://doi.org/10.1016/j.chemosphere.2019.04.084" target="_blank" rel="noopener noreferrer">go to the article</a></p></li>
-                    <li><p>Ryszka&nbsp;P., Zarzyka‑Ryszka&nbsp;M., Anielska T., Choczyński M., Turnau K.&nbsp;2019. Arbuscular mycorrhizal fungi from petroleum‑impacted sites in the Polish Carpathians. <strong>International Biodeterioration &amp; Biodegradation</strong> 138:50‑56 – <a href="https://doi.org/10.1016/j.ibiod.2019.01.001" target="_blank" rel="noopener noreferrer">go to the article</a></p></li>
-                </ul>
-            </details>
-            <details>
-                <summary>2018–2017</summary>
-                <ul>
-                    <li><p>Górzyńska&nbsp;K., Ślachetka&nbsp;M., Ryszka&nbsp;P., Turnau&nbsp;K., Płachno&nbsp;B., Lembicz&nbsp;M.&nbsp;2018. Incidence, identification and mycoparasitic activity of <em>Clonostachys epichloë</em>, a hyperparasite of the fungal endophyte <em>Epichloë typhina</em>. <strong>Plant Disease</strong> 102:1973–1980 – <a href="https://dx.doi.org/10.1094/PDIS-02-18-0320-RE" target="_blank" rel="noopener noreferrer">go to the article</a></p></li>
-                    <li><p>Błaszkowski&nbsp;J., Ryszka&nbsp;P., Kozłowska&nbsp;A.&nbsp;2018. <em>Dominikia litorea</em>, a new species in the Glomeromycotina, and biogeographic distribution of <em>Dominikia</em>. <strong>Phytotaxa</strong> 338:241‑254 – <a href="https://dx.doi.org/10.11646/phytotaxa.338.3.2" target="_blank" rel="noopener noreferrer">go to the article</a></p></li>
-                    <li><p>Symanczik&nbsp;S., Al‑Yahya’ei&nbsp;M.N., Kozłowska&nbsp;A., Ryszka&nbsp;P., Błaszkowski&nbsp;J.&nbsp;2018. A new genus, <em>Desertispora</em>, and a new species, <em>Diversispora sabulosa</em>, in the family Diversisporaceae (order Diversisporales, subphylum Glomeromycotina). <strong>Mycological Progress</strong> 17:437–449 – <a href="https://doi.org/10.1007/s11557-017-1369-y" target="_blank" rel="noopener noreferrer">go to the article</a></p></li>
-                    <li><p>Górzyńska&nbsp;K., Ryszka&nbsp;P., Anielska T., Turnau K., Lembicz M.&nbsp;2017. Effect of the fungal endophyte <em>Epichloë typhina</em> on the diversity and incidence of other fungi in <em>Puccinellia distans</em> wild grass seeds. <strong>Flora</strong> 228:60‑64 – <a href="https://dx.doi.org/10.1016/j.flora.2017.01.008" target="_blank" rel="noopener noreferrer">go to the article</a></p></li>
-                </ul>
-            </details>
-            <details>
-                <summary>2016–2015</summary>
-                <ul>
-                    <li><p>Kowalczyk&nbsp;A., Chyc&nbsp;M., Ryszka&nbsp;P., Latowski&nbsp;D.&nbsp;2016. <em>Achromobacter xylosoxidans</em> as a new microorganism strain colonising high‑density polyethylene as a key step to its biodegradation. <strong>Environmental Science and Pollution Research</strong> 23(11):11349‑11356 – <a href="https://dx.doi.org/10.1007/s11356-016-6563-y" target="_blank" rel="noopener noreferrer">go to the article</a></p></li>
-                    <li><p>Błaszkowski&nbsp;J., Chwat&nbsp;G., Góralska A., Ryszka P., Kovács G.M.&nbsp;2015. Two new genera, <em>Dominikia</em> and <em>Kamienskia</em>, and <em>D.&nbsp;disticha</em> sp. nov. in Glomeromycota. <strong>Nova Hedwigia</strong> 100:225‑238 – <a href="https://dx.doi.org/10.1127/nova_hedwigia/2014/0216" target="_blank" rel="noopener noreferrer">go to the article</a></p></li>
-                </ul>
-            </details>
-            <details>
-                <summary>2014–2013</summary>
-                <ul>
-                    <li><p>Błaszkowski&nbsp;J., Chwat&nbsp;G., Góralska&nbsp;A., Ryszka&nbsp;P., Orfanoudakis&nbsp;M.&nbsp;2014. <em>Septoglomus jasnowskae</em> and <em>Septoglomus turnauae</em>, two new species of arbuscular mycorrhizal fungi (Glomeromycota). <strong>Mycological Progress</strong> 13:999‑1009 – <a href="https://dx.doi.org/10.1007/s11557-014-0985-z" target="_blank" rel="noopener noreferrer">go to the article</a></p></li>
-                    <li><p>Podda&nbsp;F., Medas&nbsp;D., De Giudici&nbsp;G., Ryszka&nbsp;P., Wolowski&nbsp;K., Turnau&nbsp;K.&nbsp;2014. Zn biomineralization processes and microbial biofilm in a metal‑rich stream (Naracauli, Sardinia). <strong>Environmental Science and Pollution Research</strong> 21:6793‑6808.</p></li>
-                    <li><p>Blaszkowski&nbsp;J., Chwat&nbsp;G., Gábor&nbsp;M., Bence&nbsp;K., Ryszka&nbsp;P., Orłowska E., Pagano M.C., Araújo F.S., Wubet T., Buscot F.&nbsp;2013. <em>Septoglomus fuscum</em> and <em>S.&nbsp;furcatum</em>, two new species of arbuscular mycorrhizal fungi (Glomeromycota). <strong>Mycologia</strong> 105:670‑680 – <a href="https://dx.doi.org/10.3852/12-127" target="_blank" rel="noopener noreferrer">go to the article</a></p></li>
-                    <li><p>Turnau K., Przybyłowicz W.J., Ryszka P., Orłowska E., Anielska T., Mesjasz‑Przybyłowicz J.&nbsp;2013. Mycorrhizal fungi modify element distribution in gametophytes and sporophytes of the fern <em>Pellaea viridis</em> from metalliferous soils. <strong>Chemosphere</strong> 92(9):1267‑1273 – <a href="https://dx.doi.org/10.1016/j.chemosphere.2013.04.062" target="_blank" rel="noopener noreferrer">go to the article</a></p></li>
-                </ul>
-            </details>
-            <details>
-                <summary>2012</summary>
-                <ul>
-                    <li><p>Turnau&nbsp;K., Gawroński&nbsp;S., Ryszka&nbsp;P., Zook&nbsp;D.&nbsp;2012. Mycorrhizal‑based phytostabilisation of Zn–Pb tailings: lessons from the Trzebionka mining works (Southern Poland). In: Kothe E., Varma A. (eds.) <em>Bio‑Geo Interactions in Metal‑Contaminated Soils</em>. Soil Biology&nbsp;31. Springer, Berlin, 327‑348 – <a href="https://dx.doi.org/10.1007/978-3-642-23327-2_16" target="_blank" rel="noopener noreferrer">go to the article</a></p></li>
-                    <li><p>Błaszkowski&nbsp;J., Kovács&nbsp;G.M., Gáspár&nbsp;B., Balázs&nbsp;T., Buscot&nbsp;F., Ryszka&nbsp;P.&nbsp;2012. The arbuscular mycorrhizal <em>Paraglomus majewskii</em> sp.&nbsp;nov. represents a distinct basal lineage in Glomeromycota. <strong>Mycologia</strong> 104:148‑156 – <a href="http://www.mycologia.org/content/early/2011/09/13/10-430.full.pdf+html" target="_blank" rel="noopener noreferrer">go to the article</a></p></li>
-                </ul>
-            </details>
-            <details>
-                <summary>2010</summary>
-                <ul>
-                    <li><p>Turnau&nbsp;K., Ryszka&nbsp;P., Wojtczak&nbsp;G.&nbsp;2010. Metal tolerant mycorrhizal plants: a review from the perspective of industrial waste in temperate regions. In: Koltai H., Kapulnik Y. (eds.) <em>Arbuscular mycorrhizas: physiology and function</em>. Springer, 257‑276.</p></li>
-                    <li><p>Jurkiewicz&nbsp;A., Ryszka&nbsp;P., Anielska T., Waligórski P., Białońska D., Góralska K., Tsimilli‑Michael M., Turnau K.&nbsp;2010. Optimization of culture conditions of <em>Arnica montana</em> L.: effects of mycorrhizal fungi and competing plants. <strong>Mycorrhiza</strong> 20(5):293–306 – <a href="https://dx.doi.org/10.1007/s00572-009-0280-z" target="_blank" rel="noopener noreferrer">go to the article</a></p></li>
-                    <li><p>Błaszkowski&nbsp;J., Wubet&nbsp;J., Harikumar&nbsp;V.S., Ryszka&nbsp;P., Buscot F.&nbsp;2010. <em>Glomus indicum</em>, a new arbuscular mycorrhizal fungus. <strong>Botany</strong> 88(2):132–143 – <a href="https://dx.doi.org/10.1139/B09-104" target="_blank" rel="noopener noreferrer">go to the article</a></p></li>
-                    <li><p>Ryszka&nbsp;P., Błaszkowski&nbsp;J., Jurkiewicz&nbsp;A., Turnau K.&nbsp;2010. Arbuscular mycorrhiza of <em>Arnica montana</em> under field conditions—conventional and molecular studies. <strong>Mycorrhiza</strong> 20:551‑557 – <a href="https://dx.doi.org/10.1007/s00572-010-0302-x" target="_blank" rel="noopener noreferrer">go to the article</a></p></li>
-                </ul>
-            </details>
-            <details>
-                <summary>2009–2001</summary>
-                <ul>
-                    <li><p>Błaszkowski&nbsp;J., Ryszka&nbsp;P., Oehl&nbsp;F., Koegel&nbsp;S., Wiemken&nbsp;A., Kovács&nbsp;G.M., Redecker&nbsp;D.&nbsp;2009. <em>Glomus achrum</em> and <em>G.&nbsp;bistratum</em>, two new species of arbuscular mycorrhizal fungi (<em>Glomeromycota</em>) found in maritime sand dunes. <strong>Botany</strong> 87(3):260–271 – <a href="https://dx.doi.org/10.1139/B08-138" target="_blank" rel="noopener noreferrer">go to the article</a></p></li>
-                    <li><p>Turnau&nbsp;K., Anielska T., Ryszka&nbsp;P., Gawroński&nbsp;S., Ostachowicz B., Jurkiewicz A.&nbsp;2008. Establishment of arbuscular mycorrhizal plants originating from xerothermic grasslands on heavy metal‑rich industrial wastes – a new solution for waste revegetation. <strong>Plant and Soil</strong> 305(1‑2):267‑280 – <a href="https://dx.doi.org/10.1007/s11104-008-9563-y" target="_blank" rel="noopener noreferrer">go to the article</a></p></li>
-                    <li><p>Ryszka&nbsp;P., Turnau&nbsp;K.&nbsp;2007. Arbuscular mycorrhiza of introduced and native grasses colonising zinc wastes: implications for restoration practices. <strong>Plant and Soil</strong> 298(1‑2):219‑229 – <a href="https://dx.doi.org/10.1007/s11104-007-9356-8" target="_blank" rel="noopener noreferrer">go to the article</a></p></li>
-                    <li><p>Turnau&nbsp;K., Orłowska&nbsp;E., Ryszka&nbsp;P., Zubek&nbsp;S., Anielska T., Gawroński S., Jurkiewicz A.&nbsp;2006. Role of mycorrhizal fungi in phytoremediation and toxicity monitoring of heavy metal‑rich industrial wastes in Southern Poland. In: Twardowska I. et al. (eds.) <em>Viable Methods of Soil and Water Pollution Monitoring, Protection and Remediation</em>. Springer, 533‑552.</p></li>
-                    <li><p>Orłowska&nbsp;E., Ryszka&nbsp;P., Jurkiewicz A., Turnau K.&nbsp;2005. Effectiveness of arbuscular mycorrhizal fungal (AMF) strains in colonisation of plants involved in phytostabilisation of zinc wastes. <strong>Geoderma</strong> 129(1‑2):92‑98 – <a href="https://dx.doi.org/10.1016/j.geoderma.2004.12.036" target="_blank" rel="noopener noreferrer">go to the article</a></p></li>
-                    <li><p>Przybyłowicz&nbsp;W.J., Mesjasz‑Przybyłowicz J., Migula P., Nakonieczny M., Augustyniak M., Tarnawska M., Turnau K., Ryszka P., Orłowska E., Zubek S., Głowacka E.&nbsp;2005. Micro‑PIXE in ecophysiology. <strong>X‑Ray Spectrometry</strong> 34(4):285‑289 – <a href="https://dx.doi.org/10.1002/xrs.826" target="_blank" rel="noopener noreferrer">go to the article</a></p></li>
-                    <li><p>Turnau&nbsp;K., Ryszka&nbsp;P., Gianinazzi‑Pearson&nbsp;V., van Tuinen D.&nbsp;2001. Identification of arbuscular mycorrhizal fungi in soils and roots of plants colonising zinc wastes in southern Poland. <strong>Mycorrhiza</strong> 10:169–174 – <a href="https://doi.org/10.1007/s005720000073" target="_blank" rel="noopener noreferrer">go to the article</a></p></li>
-                </ul>
-            </details>
-        </section>
-
-        <!-- Academic metrics section -->
-        <section id="metrics">
-            <h2>Academic metrics</h2>
-            <div class="metrics">
-                <p><img src="http://orcid.org/sites/default/files/images/orcid_24x24.png" width="24" height="24" alt="ORCID logo" />
-                    <a href="https://orcid.org/0000-0003-1108-3190" target="_blank" rel="noopener noreferrer">ORCID 0000‑0003‑1108‑3190</a>
-                </p>
-                <p><a href="https://www.researchgate.net/profile/Przemyslaw-Ryszka" target="_blank" rel="noopener">My ResearchGate profile</a></p>
-            </div>
-        </section>
-
-        <!-- Gallery section -->
-        <section id="gallery">
-            <h2>Gallery</h2>
-            <div class="gallery-grid">
-                <img src="https://source.unsplash.com/400x300/?microbiology" alt="Microbiology research" />
-                <img src="https://source.unsplash.com/400x300/?lab" alt="Laboratory" />
-                <img src="https://source.unsplash.com/400x300/?fungi" alt="Mycorrhizal fungi" />
-                <img src="https://source.unsplash.com/400x300/?plant" alt="Plant science" />
-                <img src="https://source.unsplash.com/400x300/?bioremediation" alt="Bioremediation" />
-                <img src="https://source.unsplash.com/400x300/?biology" alt="Biology" />
-            </div>
-        </section>
-
-        <!-- Update section -->
-        <section id="update">
-            <h2>Update in progress</h2>
-            <div class="update">
-                <p>I am currently working on updating the content of this site. Please check back soon for new information. If you are interested in potential collaborations or have questions about my research, feel free to get in touch.</p>
-            </div>
-        </section>
-    </main>
-
-    <footer role="contentinfo">
-        &copy; Przemysław Ryszka, 2025
-    </footer>
-</body>
-</html>
+    <h3 class="activities-heading">Research projects and activities</h3>
+    <article class="panel project" id="projects">
+      <p class="eyebrow">Past research · Renewed activities in 2026</p>
+      <h3>AMFIPA</h3>
+      <p><strong>Arbuscular Mycorrhizal Fungi in Petroleum-Impacted Areas</strong></p>
+      <p>Revisiting research on AMF associated with plants inhabiting former petroleum extraction sites and natural oil seeps in the Polish Carpathians.</p>
+      <p class="meta">Original research publication: 2019 · Renewed research activities: 2026</p>
+      <a class="button" href="amfipa/index.html">Explore AMFIPA →</a>
+    </article>
+    <!-- Add future activities here as additional project cards. -->
+  </div>
+</section>
+<section id="update"><p class="eyebrow">Research news</p><h2>Research updates</h2><article class="update"><time datetime="2026">2026</time><h3>Revisiting AMF in petroleum-impacted soils</h3><p>As part of the BACK TO THE ROOTS campaign, research on AMF in petroleum-impacted environments is being revisited. Our MSc student, Ismail, has established AMF trap cultures using rhizosphere soil from a former petroleum extraction site, linking cultivation to his experimental work on plant–microbial interactions under petroleum pollution.</p><a href="amfipa/index.html#updates">Read the full research update on AMFIPA →</a></article></section>
+<section id="courses"><p class="eyebrow">University teaching</p><h2>Courses taught</h2><div class="profile-grid"><div class="panel"><h3>Lectures</h3><ul><li>Ecology of Fungi</li><li>Bioremediation of Soils and Waters</li><li>Industrial Ecology</li></ul></div><div class="panel"><h3>Laboratory classes, seminars and practicals</h3><ul><li>Microbiology</li><li>Biology of Monuments</li></ul></div></div></section>
+<section class="publications" id="publications"> <h2>Selected publications</h2><p class="meta">Selected works, 2001–2025. See my academic profiles for additional publications.</p> <!--                 Publications are grouped by year ranges using the <details> and <summary> elements.                 This approach reduces visual clutter on long lists while remaining accessible and robust.                 Each publication entry preserves italic formatting for species names and bold journal titles.             --> <details class="pub-group" open=""> <summary>2025–2024</summary> <ul> <li><p>Sikorski K., Ryszka P., Dąbrowski P., Kalaji H.M., Turnau K. 2025. Screening fungal partners for enhancing the vitality of a xenic algal culture <em>via</em> photosynthetic efficiency. <strong>Physiologia Plantarum</strong> 177(2):e70177 – <a href="https://doi.org/10.1111/ppl.70177" rel="noopener noreferrer" target="_blank">View publication</a></p></li> <li><p>Klimek B., Ryszka P., Zieliński P., Carlea F., Wojczulanis‑Jakubas K., Włoch‑Salamon D. 2024. Temperature‑dependent catabolic traits of cold‑adapted soil yeasts <em>Goffeauzyma gilvescens</em> and <em>Naganishia albidosimilis</em> from Hornsund, Svalbard. <strong>Polish Polar Research</strong> 45(4):285‑304 – <a href="https://doi.org/10.24425/ppr.2024.150880" rel="noopener noreferrer" target="_blank">View publication</a></p></li> <li><p>Brzeszcz J., Steliga T., Ryszka P., Kaszycki P., Kapusta P. 2024. Bacteria degrading both n‑alkanes and aromatic hydrocarbons are prevalent in soils. <strong>Environmental Science and Pollution Research</strong> 31:5668‑5683 – <a href="https://doi.org/10.1007/s11356-023-31405-8" rel="noopener noreferrer" target="_blank">View publication</a></p></li> </ul> </details> <details class="pub-group"> <summary>2020–2019</summary> <ul> <li><p>Pukalski J., Marcol N., Wolan N., Płonka P.M., Ryszka P., Kowalski T., Latowski D. 2020. Detection of a pheomelanin‑like pigment by EPR spectroscopy in the mycelium of <em>Plenodomus biglobosus</em>. <strong>Acta Biochimica Polonica</strong> 67(3):295‑301 – <a href="https://doi.org/10.18388/abp.2020_5405" rel="noopener noreferrer" target="_blank">View publication</a></p></li> <li><p>Zarzyka‑Ryszka M., Ryszka P. 2020. A new location of <em>Botrychium lunaria</em> (Ophioglossaceae) in Kraków in the context of historical data. <strong>Fragmenta Floristica et Geobotanica Polonica</strong> XXVII(2):647–654 – <a href="https://doi.org/10.35535/ffgp-2020-0039" rel="noopener noreferrer" target="_blank">View publication</a></p></li> <li><p>Ryszka P., Lichtscheidl I., Tylko G., Turnau K. 2019. Symbiotic microbes of <em>Saxifraga stellaris</em> ssp. <em>alpigena</em> from the copper creek of Schwarzwand (Austrian Alps) enhance plant tolerance to copper. <strong>Chemosphere</strong> 228:183‑194 – <a href="https://doi.org/10.1016/j.chemosphere.2019.04.084" rel="noopener noreferrer" target="_blank">View publication</a></p></li> <li><p>Ryszka P., Zarzyka‑Ryszka M., Anielska T., Choczyński M., Turnau K. 2019. Arbuscular mycorrhizal fungi from petroleum‑impacted sites in the Polish Carpathians. <strong>International Biodeterioration &amp; Biodegradation</strong> 138:50‑56 – <a href="https://doi.org/10.1016/j.ibiod.2019.01.001" rel="noopener noreferrer" target="_blank">View publication</a></p></li> </ul> </details> <details class="pub-group"> <summary>2018–2017</summary> <ul> <li><p>Górzyńska K., Ślachetka M., Ryszka P., Turnau K., Płachno B., Lembicz M. 2018. Incidence, identification and mycoparasitic activity of <em>Clonostachys epichloë</em>, a hyperparasite of the fungal endophyte <em>Epichloë typhina</em>. <strong>Plant Disease</strong> 102:1973–1980 – <a href="https://doi.org/10.1094/PDIS-02-18-0320-RE" rel="noopener noreferrer" target="_blank">View publication</a></p></li> <li><p>Błaszkowski J., Ryszka P., Kozłowska A. 2018. <em>Dominikia litorea</em>, a new species in the Glomeromycotina, and biogeographic distribution of <em>Dominikia</em>. <strong>Phytotaxa</strong> 338:241‑254 – <a href="https://doi.org/10.11646/phytotaxa.338.3.2" rel="noopener noreferrer" target="_blank">View publication</a></p></li> <li><p>Symanczik S., Al‑Yahya’ei M.N., Kozłowska A., Ryszka P., Błaszkowski J. 2018. A new genus, <em>Desertispora</em>, and a new species, <em>Diversispora sabulosa</em>, in the family Diversisporaceae (order Diversisporales, subphylum Glomeromycotina). <strong>Mycological Progress</strong> 17:437–449 – <a href="https://doi.org/10.1007/s11557-017-1369-y" rel="noopener noreferrer" target="_blank">View publication</a></p></li> <li><p>Górzyńska K., Ryszka P., Anielska T., Turnau K., Lembicz M. 2017. Effect of the fungal endophyte <em>Epichloë typhina</em> on the diversity and incidence of other fungi in <em>Puccinellia distans</em> wild grass seeds. <strong>Flora</strong> 228:60‑64 – <a href="https://doi.org/10.1016/j.flora.2017.01.008" rel="noopener noreferrer" target="_blank">View publication</a></p></li> </ul> </details> <details class="pub-group"> <summary>2016–2015</summary> <ul> <li><p>Kowalczyk A., Chyc M., Ryszka P., Latowski D. 2016. <em>Achromobacter xylosoxidans</em> as a new microorganism strain colonising high‑density polyethylene as a key step to its biodegradation. <strong>Environmental Science and Pollution Research</strong> 23(11):11349‑11356 – <a href="https://doi.org/10.1007/s11356-016-6563-y" rel="noopener noreferrer" target="_blank">View publication</a></p></li> <li><p>Błaszkowski J., Chwat G., Góralska A., Ryszka P., Kovács G.M. 2015. Two new genera, <em>Dominikia</em> and <em>Kamienskia</em>, and <em>D. disticha</em> sp. nov. in Glomeromycota. <strong>Nova Hedwigia</strong> 100:225‑238 – <a href="https://doi.org/10.1127/nova_hedwigia/2014/0216" rel="noopener noreferrer" target="_blank">View publication</a></p></li> </ul> </details> <details class="pub-group"> <summary>2014–2013</summary> <ul> <li><p>Błaszkowski J., Chwat G., Góralska A., Ryszka P., Orfanoudakis M. 2014. <em>Septoglomus jasnowskae</em> and <em>Septoglomus turnauae</em>, two new species of arbuscular mycorrhizal fungi (Glomeromycota). <strong>Mycological Progress</strong> 13:999‑1009 – <a href="https://doi.org/10.1007/s11557-014-0985-z" rel="noopener noreferrer" target="_blank">View publication</a></p></li> <li><p>Podda F., Medas D., De Giudici G., Ryszka P., Wolowski K., Turnau K. 2014. Zn biomineralization processes and microbial biofilm in a metal‑rich stream (Naracauli, Sardinia). <strong>Environmental Science and Pollution Research</strong> 21:6793‑6808.</p></li> <li><p>Blaszkowski J., Chwat G., Gábor M., Bence K., Ryszka P., Orłowska E., Pagano M.C., Araújo F.S., Wubet T., Buscot F. 2013. <em>Septoglomus fuscum</em> and <em>S. furcatum</em>, two new species of arbuscular mycorrhizal fungi (Glomeromycota). <strong>Mycologia</strong> 105:670‑680 – <a href="https://doi.org/10.3852/12-127" rel="noopener noreferrer" target="_blank">View publication</a></p></li> <li><p>Turnau K., Przybyłowicz W.J., Ryszka P., Orłowska E., Anielska T., Mesjasz‑Przybyłowicz J. 2013. Mycorrhizal fungi modify element distribution in gametophytes and sporophytes of the fern <em>Pellaea viridis</em> from metalliferous soils. <strong>Chemosphere</strong> 92(9):1267‑1273 – <a href="https://doi.org/10.1016/j.chemosphere.2013.04.062" rel="noopener noreferrer" target="_blank">View publication</a></p></li> </ul> </details> <details class="pub-group"> <summary>2012</summary> <ul> <li><p>Turnau K., Gawroński S., Ryszka P., Zook D. 2012. Mycorrhizal‑based phytostabilisation of Zn–Pb tailings: lessons from the Trzebionka mining works (Southern Poland). In: Kothe E., Varma A. (eds.) <em>Bio‑Geo Interactions in Metal‑Contaminated Soils</em>. Soil Biology 31. Springer, Berlin, 327‑348 – <a href="https://doi.org/10.1007/978-3-642-23327-2_16" rel="noopener noreferrer" target="_blank">View publication</a></p></li> <li><p>Błaszkowski J., Kovács G.M., Gáspár B., Balázs T., Buscot F., Ryszka P. 2012. The arbuscular mycorrhizal <em>Paraglomus majewskii</em> sp. nov. represents a distinct basal lineage in Glomeromycota. <strong>Mycologia</strong> 104:148‑156 – <a href="https://doi.org/10.3852/10-430" rel="noopener noreferrer" target="_blank">View publication</a></p></li> </ul> </details> <details class="pub-group"> <summary>2010</summary> <ul> <li><p>Turnau K., Ryszka P., Wojtczak G. 2010. Metal tolerant mycorrhizal plants: a review from the perspective of industrial waste in temperate regions. In: Koltai H., Kapulnik Y. (eds.) <em>Arbuscular mycorrhizas: physiology and function</em>. Springer, 257‑276.</p></li> <li><p>Jurkiewicz A., Ryszka P., Anielska T., Waligórski P., Białońska D., Góralska K., Tsimilli‑Michael M., Turnau K. 2010. Optimization of culture conditions of <em>Arnica montana</em> L.: effects of mycorrhizal fungi and competing plants. <strong>Mycorrhiza</strong> 20(5):293–306 – <a href="https://doi.org/10.1007/s00572-009-0280-z" rel="noopener noreferrer" target="_blank">View publication</a></p></li> <li><p>Błaszkowski J., Wubet J., Harikumar V.S., Ryszka P., Buscot F. 2010. <em>Glomus indicum</em>, a new arbuscular mycorrhizal fungus. <strong>Botany</strong> 88(2):132–143 – <a href="https://doi.org/10.1139/B09-104" rel="noopener noreferrer" target="_blank">View publication</a></p></li> <li><p>Ryszka P., Błaszkowski J., Jurkiewicz A., Turnau K. 2010. Arbuscular mycorrhiza of <em>Arnica montana</em> under field conditions—conventional and molecular studies. <strong>Mycorrhiza</strong> 20:551‑557 – <a href="https://doi.org/10.1007/s00572-010-0302-x" rel="noopener noreferrer" target="_blank">View publication</a></p></li> </ul> </details> <details class="pub-group"> <summary>2009–2001</summary> <ul> <li><p>Błaszkowski J., Ryszka P., Oehl F., Koegel S., Wiemken A., Kovács G.M., Redecker D. 2009. <em>Glomus achrum</em> and <em>G. bistratum</em>, two new species of arbuscular mycorrhizal fungi (<em>Glomeromycota</em>) found in maritime sand dunes. <strong>Botany</strong> 87(3):260–271 – <a href="https://doi.org/10.1139/B08-138" rel="noopener noreferrer" target="_blank">View publication</a></p></li> <li><p>Turnau K., Anielska T., Ryszka P., Gawroński S., Ostachowicz B., Jurkiewicz A. 2008. Establishment of arbuscular mycorrhizal plants originating from xerothermic grasslands on heavy metal‑rich industrial wastes – a new solution for waste revegetation. <strong>Plant and Soil</strong> 305(1‑2):267‑280 – <a href="https://doi.org/10.1007/s11104-008-9563-y" rel="noopener noreferrer" target="_blank">View publication</a></p></li> <li><p>Ryszka P., Turnau K. 2007. Arbuscular mycorrhiza of introduced and native grasses colonising zinc wastes: implications for restoration practices. <strong>Plant and Soil</strong> 298(1‑2):219‑229 – <a href="https://doi.org/10.1007/s11104-007-9356-8" rel="noopener noreferrer" target="_blank">View publication</a></p></li> <li><p>Turnau K., Orłowska E., Ryszka P., Zubek S., Anielska T., Gawroński S., Jurkiewicz A. 2006. Role of mycorrhizal fungi in phytoremediation and toxicity monitoring of heavy metal‑rich industrial wastes in Southern Poland. In: Twardowska I. et al. (eds.) <em>Viable Methods of Soil and Water Pollution Monitoring, Protection and Remediation</em>. Springer, 533‑552.</p></li> <li><p>Orłowska E., Ryszka P., Jurkiewicz A., Turnau K. 2005. Effectiveness of arbuscular mycorrhizal fungal (AMF) strains in colonisation of plants involved in phytostabilisation of zinc wastes. <strong>Geoderma</strong> 129(1‑2):92‑98 – <a href="https://doi.org/10.1016/j.geoderma.2004.12.036" rel="noopener noreferrer" target="_blank">View publication</a></p></li> <li><p>Przybyłowicz W.J., Mesjasz‑Przybyłowicz J., Migula P., Nakonieczny M., Augustyniak M., Tarnawska M., Turnau K., Ryszka P., Orłowska E., Zubek S., Głowacka E. 2005. Micro‑PIXE in ecophysiology. <strong>X‑Ray Spectrometry</strong> 34(4):285‑289 – <a href="https://doi.org/10.1002/xrs.826" rel="noopener noreferrer" target="_blank">View publication</a></p></li> <li><p>Turnau K., Ryszka P., Gianinazzi‑Pearson V., van Tuinen D. 2001. Identification of arbuscular mycorrhizal fungi in soils and roots of plants colonising zinc wastes in southern Poland. <strong>Mycorrhiza</strong> 10:169–174 – <a href="https://doi.org/10.1007/s005720000073" rel="noopener noreferrer" target="_blank">View publication</a></p></li> </ul> </details> </section>
+<section id="metrics"><h2>Academic profiles</h2><div class="profile-links"><a href="https://orcid.org/0000-0003-1108-3190">ORCID · 0000-0003-1108-3190</a><a href="https://www.researchgate.net/profile/Przemyslaw-Ryszka">ResearchGate profile</a></div></section>
+<section id="contact"><h2>Contact and collaboration</h2><p>I welcome opportunities for scientific collaboration and discussions on environmental microbiology, fungal ecology and plant–microbe interactions.</p><p>Institute of Environmental Sciences<br>Faculty of Biology, Jagiellonian University<br>Kraków, Poland</p><p><a href="mailto:przemyslaw.ryszka@uj.edu.pl">przemyslaw.ryszka@uj.edu.pl</a></p></section>
+</main>
+<footer class="site-footer"><div class="wrap footer-grid"><div>© Przemysław Ryszka, 2026<br>Institute of Environmental Sciences · Jagiellonian University</div><a href="#top">Back to top ↑</a></div></footer>
+</body></html>
